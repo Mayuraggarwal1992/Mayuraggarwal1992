@@ -36,12 +36,4 @@ Finance wants daily net sales by region. The website and marketplace can both re
 
 I built a reproducible project with **Lakeflow Spark Declarative Pipelines** and synthetic orders. I started by [writing down the reporting rules](https://github.com/Mayuraggarwal1992/databricks-retail-financial-events/blob/main/docs/requirements.md), then used them to decide which parts of the pipeline needed to revisit earlier decisions.
 
-- **Streaming tables** normalize three source formats and check each delivery. A refund with no amount goes to quarantine with a reason. A valid refund whose sale hasn't arrived stays available for matching.
-- **Materialized views** identify retries by source event ID and use a shared business event ID to choose the authoritative copy of a sale. They match refunds to sales and apply the current region mapping to historical results.
-
-Two scenarios show why that split matters. When a $60 sale arrives after its $20 refund, one new delivery makes both events reportable, adding $40 to net sales in total. When a store's region is corrected, $50 moves from West to Central without a new order.
-
-The [Spark query profile walkthrough](https://github.com/Mayuraggarwal1992/databricks-retail-financial-events/blob/main/performance/README.md) traces why the audit view read 16 rows to produce six decisions.
-
-
 [Connect on LinkedIn](https://www.linkedin.com/in/mayur-aggarwal-ab81a4126/)
