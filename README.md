@@ -24,6 +24,12 @@ The [PyRIT maintainers](https://github.com/microsoft/PyRIT/pull/390#issuecomment
 
 ## Projects
 
+### [Rolling transaction counts with Spark Structured Streaming](https://github.com/Mayuraggarwal1992/Spark-Structured-Streaming-Notes/tree/main/custom_state)
+
+How can one more purchase bring a customer's five-minute transaction count down from five to three? In this example, three earlier payments age out just as the new one arrives.
+
+I used six payments to compare tumbling, sliding and session windows with a fraud check that looks back five minutes from each customer's latest payment. The walkthrough follows the same customer across three micro-batches and shows why Spark needs to remember payment times and amounts to calculate the next total.
+
 ### [Retail financial events on Databricks](https://github.com/Mayuraggarwal1992/databricks-retail-financial-events)
 
 Finance wants daily net sales by region. The website and marketplace can both report the same sale, a store can resend a receipt, and a refund can arrive before the sale it belongs to.
