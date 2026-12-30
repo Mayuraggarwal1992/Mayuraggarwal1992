@@ -2,9 +2,9 @@
 
 I'm a **Senior Technical Solution Engineer at Databricks**. I work with enterprise teams on how they design and run data platforms, from governing access with Unity Catalog to keeping Spark jobs and streaming pipelines reliable as data volumes grow.
 
-My 12+ years in cloud and data engineering began with automating AWS infrastructure at Accenture. At NCR, I led the development of a rules engine that turned early signs of device failure into service tickets. I also built ML pipelines on Google Cloud to detect threats and monitor model drift.
+My 12+ years in cloud and data engineering began with automating AWS infrastructure at Accenture. At NCR, I led the development of a rules engine that turned early signs of device failure into service tickets. I also built product  around Google chronicle SIEM to extend it capabilities for SOC.
 
-At Deloitte, I built the Databricks backend for continuous compliance monitoring and took an audit reporting platform from the first requirements discussion through production deployment. I used Delta Sharing to give teams governed access to audit data. I also worked on AI red teaming, testing how applications behaved when users tried to get around their guardrails.
+At Deloitte, I built the Databricks backend for compliance monitoring and took an audit reporting platform from the first requirements discussion through production deployment. I also worked on AI red teaming, testing how applications behaved when users tried to get around their guardrails.
 
 ## Open source contributions
 
@@ -35,8 +35,5 @@ Two scenarios show why that split matters. When a $60 sale arrives after its $20
 
 The [Spark query profile walkthrough](https://github.com/Mayuraggarwal1992/databricks-retail-financial-events/blob/main/performance/README.md) traces why the audit view read 16 rows to produce six decisions.
 
-### [Stateful processing in Spark Structured Streaming](https://github.com/Mayuraggarwal1992/Spark-Structured-Streaming-Notes)
-
-I built a PySpark example that counts each user's transactions over a rolling five-minute window. It follows per-user state across micro-batches to show what Spark keeps, what changes when another transaction arrives and when old entries expire.
 
 [Connect on LinkedIn](https://www.linkedin.com/in/mayur-aggarwal-ab81a4126/)
