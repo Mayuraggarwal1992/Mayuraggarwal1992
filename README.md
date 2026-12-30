@@ -2,7 +2,9 @@
 
 I'm a **Senior Technical Solution Engineer at Databricks**. I work with enterprise teams on how they design and run data platforms, from governing access with Unity Catalog to keeping Spark jobs and streaming pipelines reliable as data volumes grow.
 
-My 12+ years in cloud and data engineering began with automating AWS infrastructure at Accenture. At NCR, I led the development of a rules engine that turned early signs of device failure into service tickets. I also built product  around Google chronicle SIEM to extend it capabilities for SOC.
+I started my career over 12 years ago at Accenture, working hands-on with AWS infrastructure, networking, security and automation. At NCR, I expanded into Azure and GCP, working across cloud infrastructure, data engineering and distributed systems. My work ranged from configuring load balancers and managing containerized workloads with Docker and Kubernetes to building data pipelines with Databricks and designing machine learning platforms.
+
+I also led the development of a real-time rules engine for proactive incident detection and built a product on top of Google Chronicle SIEM to extend its threat detection and predictive analytics capabilities for SOC teams.
 
 At Deloitte, I built the Databricks backend for compliance monitoring and took an audit reporting platform from the first requirements discussion through production deployment. I also worked on AI red teaming, testing how applications behaved when users tried to get around their guardrails.
 
