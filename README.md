@@ -26,11 +26,9 @@ The [PyRIT maintainers](https://github.com/microsoft/PyRIT/pull/390#issuecomment
 
 ### [Rolling transaction counts with Spark Structured Streaming](https://github.com/Mayuraggarwal1992/Spark-Structured-Streaming-Notes/tree/main/custom_state)
 
-How can one more purchase bring a customer's five-minute transaction count down from five to three? In this example, three earlier payments age out just as the new one arrives.
+I used PySpark’s `applyInPandasWithState` to count how many payments each customer made in the five minutes leading up to their latest purchase. I then read Spark’s state store after each batch to see which payments it kept.
 
-I used PySpark’s applyInPandasWithState to count how many payments each customer made in the five minutes leading up to their latest purchase. I then read Spark’s state store after each batch to see which payments it kept.
-
-Follow the batch-by-batch results in the executed Databricks notebook. You can see a late payment change the count without moving the timeout, then watch Spark remove the customer’s state once the watermark passes that deadline.
+[Follow the batch-by-batch results in the executed Databricks notebook](https://github.com/Mayuraggarwal1992/Spark-Structured-Streaming-Notes/blob/main/custom_state/rolling_payments_processed.ipynb). You can see a late payment change the count without moving the timeout, then watch Spark remove the customer’s state once the watermark passes that deadline.
 
 ### [Retail financial events on Databricks](https://github.com/Mayuraggarwal1992/databricks-retail-financial-events)
 
