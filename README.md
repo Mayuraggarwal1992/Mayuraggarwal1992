@@ -26,9 +26,11 @@ The [PyRIT maintainers](https://github.com/microsoft/PyRIT/pull/390#issuecomment
 
 ### [Custom state in PySpark Structured Streaming](https://github.com/Mayuraggarwal1992/Spark-Structured-Streaming-Notes)
 
-I used PySpark’s `applyInPandasWithState` to count how many payments each customer made in the five minutes leading up to their latest purchase. I then read Spark’s state store after each batch to see which payments it kept.
+I started with a question that comes up in fraud detection. When a customer makes a payment at 10:07:50, how many payments have they made since 10:02:50, including this one?
 
-[Follow the batch-by-batch results in the executed Databricks notebook](https://github.com/Mayuraggarwal1992/Spark-Structured-Streaming-Notes/blob/main/custom_state/rolling_payments_processed.ipynb). You can see a late payment change the count without moving the timeout, then watch Spark remove the customer’s state once the watermark passes that deadline.
+I first tried to answer that with Spark’s built-in windows. Tumbling and sliding windows follow a schedule, and session windows group payments by gaps in activity. I needed the five minutes to end at each customer’s latest payment, so I used PySpark’s `applyInPandasWithState` to keep a recent payment history for each customer.
+
+I also wanted to see what Spark was actually keeping between batches. In the [executed Databricks notebook](https://github.com/Mayuraggarwal1992/Spark-Structured-Streaming-Notes/blob/main/custom_state/rolling_payments_processed.ipynb), I compare the input, the running count and the contents of the state store batch by batch. You can see why three payments disappear while Spark reports zero keys removed, and what finally causes Spark to remove the customer’s entire entry.
 
 ### [Retail financial events on Databricks](https://github.com/Mayuraggarwal1992/databricks-retail-financial-events)
 
