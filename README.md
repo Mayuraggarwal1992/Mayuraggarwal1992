@@ -28,7 +28,9 @@ The [PyRIT maintainers](https://github.com/microsoft/PyRIT/pull/390#issuecomment
 
 How can one more purchase bring a customer's five-minute transaction count down from five to three? In this example, three earlier payments age out just as the new one arrives.
 
-I used six payments to compare tumbling, sliding and session windows with a fraud check that looks back five minutes from each customer's latest payment. The walkthrough follows the same customer across three micro-batches and shows why Spark needs to remember payment times and amounts to calculate the next total.
+I used PySpark’s applyInPandasWithState to count how many payments each customer made in the five minutes leading up to their latest purchase. I then read Spark’s state store after each batch to see which payments it kept.
+
+Follow the batch-by-batch results in the executed Databricks notebook. You can see a late payment change the count without moving the timeout, then watch Spark remove the customer’s state once the watermark passes that deadline.
 
 ### [Retail financial events on Databricks](https://github.com/Mayuraggarwal1992/databricks-retail-financial-events)
 
