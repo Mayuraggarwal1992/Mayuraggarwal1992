@@ -34,8 +34,10 @@ I also wanted to see what Spark was actually keeping between batches. In the [ex
 
 ### [Retail financial events on Databricks](https://github.com/Mayuraggarwal1992/databricks-retail-financial-events)
 
-Finance wants daily net sales by region. The website and marketplace can both report the same sale, a store can resend a receipt, and a refund can arrive before the sale it belongs to.
+I built a pipeline to calculate daily net sales by region from website orders, store receipts and marketplace exports. The first [reporting decision](https://github.com/Mayuraggarwal1992/databricks-retail-financial-events/blob/main/docs/requirements.md) was what to count. Two systems can report the same sale, but a partial refund on that order is a separate financial event.
 
-I built a reproducible project with **Lakeflow Spark Declarative Pipelines** and synthetic orders. I started by [writing down the reporting rules](https://github.com/Mayuraggarwal1992/databricks-retail-financial-events/blob/main/docs/requirements.md), then used them to decide which parts of the pipeline needed to revisit earlier decisions.
+What happens if the refund arrives first? I used **Lakeflow Spark Declarative Pipelines** to explore where streaming tables and materialized views fit. Streaming tables capture and validate each delivery. A materialized view can match a pending refund to its sale when the sale finally arrives.
+
+You can follow a $20 refund through [batches 5A and 5B](https://github.com/Mayuraggarwal1992/databricks-retail-financial-events/blob/main/scenarios/README.md) and see why the arrival of a $60 sale increases net sales by just $40.
 
 [Connect on LinkedIn](https://www.linkedin.com/in/mayur-aggarwal-ab81a4126/)
