@@ -24,7 +24,7 @@ The [PyRIT maintainers](https://github.com/microsoft/PyRIT/pull/390#issuecomment
 
 ## Projects
 
-### [Rolling transaction counts with Spark Structured Streaming](https://github.com/Mayuraggarwal1992/Spark-Structured-Streaming-Notes/tree/main/custom_state)
+### [Custom state in PySpark Structured Streaming](https://github.com/Mayuraggarwal1992/Spark-Structured-Streaming-Notes)
 
 I used PySpark’s `applyInPandasWithState` to count how many payments each customer made in the five minutes leading up to their latest purchase. I then read Spark’s state store after each batch to see which payments it kept.
 
